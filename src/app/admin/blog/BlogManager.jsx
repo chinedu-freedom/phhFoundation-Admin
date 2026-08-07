@@ -64,7 +64,7 @@ export default function BlogManager({ initialPosts = [] }) {
   const [image, setImage] = useState("");
   const [category, setCategory] = useState("Community Outreach");
   const [authorName, setAuthorName] = useState("HH Foundation");
-  const [authorEmail, setAuthorEmail] = useState("hephzibahhumanitarianf@gmail.com");
+  const [authorEmail, setAuthorEmail] = useState("info@hephzibahhumanitarianf.org");
   const [status, setStatus] = useState("DRAFT");
 
   const [search, setSearch] = useState("");
@@ -77,7 +77,7 @@ export default function BlogManager({ initialPosts = [] }) {
     setImage("");
     setCategory("Community Outreach");
     setAuthorName("HH Foundation");
-    setAuthorEmail("hephzibahhumanitarianf@gmail.com");
+    setAuthorEmail("info@hephzibahhumanitarianf.org");
     setStatus("DRAFT");
     setError(null);
     setShowModal(true);

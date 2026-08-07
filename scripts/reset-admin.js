@@ -13,7 +13,7 @@ async function main() {
   const hashedPassword = await bcrypt.hash("Chinedu2$", 10);
   const newAdmin = await prisma.user.create({
     data: {
-      email: "admin@hephzibahhumanitarianf.org",
+      email: "info@hephzibahhumanitarianf.org",
       name: "HH Foundation Admin",
       password: hashedPassword,
       role: "ADMIN"

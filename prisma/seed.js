@@ -7,7 +7,7 @@ async function main() {
   console.log("Seeding started...");
 
   // 1. Create Admin User
-  const adminEmail = "admin@hephzibahhumanitarianf.org";
+  const adminEmail = "info@hephzibahhumanitarianf.org";
   const existingAdmin = await prisma.user.findUnique({
     where: { email: adminEmail },
   });
@@ -22,7 +22,7 @@ async function main() {
         role: "ADMIN",
       },
     });
-    console.log("Created admin user: admin@hephzibahhumanitarianf.org / Chinedu2$");
+    console.log("Created admin user: info@hephzibahhumanitarianf.org / Chinedu2$");
   } else {
     console.log("Admin user already exists");
   }
