@@ -333,7 +333,8 @@ export default function BlogManager({ initialPosts = [] }) {
                     { value: "Education", label: "Education" },
                     { value: "Success Stories", label: "Success Stories" },
                     { value: "Press Release", label: "Press Release" },
-                    { value: "Disaster Relief", label: "Disaster Relief" }
+                    { value: "Disaster Relief", label: "Disaster Relief" },
+                    { value: "Observances", label: "Observances" }
                   ]}
                   className="mt-2 w-full"
                 />
