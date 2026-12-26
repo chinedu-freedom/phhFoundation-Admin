@@ -1,10 +1,10 @@
-"use server";
-
+ { requireAdmin } from '@/lib/requireAdmin';
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { sendBlogNotification } from "@/lib/zohoMailer";
 
-export async function upsertBlogAction(prevState, formData) {
+
+  await requireAdmin();
   const id = formData.get("id")?.toString();
   const title = formData.get("title")?.toString().trim();
   const content = formData.get("content")?.toString().trim();
@@ -80,7 +80,8 @@ export async function upsertBlogAction(prevState, formData) {
   }
 }
 
-export async function deleteBlogAction(id) {
+
+  await requireAdmin();
   if (!id) return { error: "ID is required." };
 
   try {

@@ -1,9 +1,9 @@
-"use server";
-
+ { requireAdmin } from '@/lib/requireAdmin';
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 
-export async function upsertPartnerAction(prevState, formData) {
+
+  await requireAdmin();
   const id = formData.get("id")?.toString();
   const name = formData.get("name")?.toString().trim();
   const logoUrl = formData.get("logoUrl")?.toString().trim();
@@ -33,7 +33,8 @@ export async function upsertPartnerAction(prevState, formData) {
   }
 }
 
-export async function deletePartnerAction(id) {
+
+  await requireAdmin();
   if (!id) return { error: "ID is required." };
 
   try {

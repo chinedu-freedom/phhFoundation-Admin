@@ -1,10 +1,10 @@
-"use server";
-
+ { requireAdmin } from '@/lib/requireAdmin';
 import { prisma } from "@/lib/db";
 import { sendEmail, getDonationThankYouHTML } from "@/lib/zohoMailer";
 import { getSession } from "@/lib/auth";
 
-export async function createDonationAction(prevState, formData) {
+
+  await requireAdmin();
   const amountStr = formData.get("amount")?.toString();
   const donorName = formData.get("donorName")?.toString().trim();
   const donorEmail = formData.get("donorEmail")?.toString().trim();
@@ -46,7 +46,8 @@ export async function createDonationAction(prevState, formData) {
   }
 }
 
-export async function confirmDonationAction(reference) {
+
+  await requireAdmin();
   if (!reference) {
     return { error: "Transaction reference is required." };
   }

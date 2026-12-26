@@ -8,12 +8,14 @@ const SECRET = new TextEncoder().encode(
 export async function middleware(request) {
   const { pathname } = request.nextUrl;
 
-  // Protect admin routes
-  if (pathname.startsWith("/admin")) {
+  // Protect admin and API routes
+  if (pathname.startsWith("/admin") || pathname.startsWith("/api")) {
     const sessionCookie = request.cookies.get("admin_session")?.value;
 
     if (!sessionCookie) {
-      // Redirect to login
+      if (pathname.startsWith("/api")) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      }
       const url = request.nextUrl.clone();
       url.pathname = "/login";
       url.search = ""; // clear all search params to keep URL clean
@@ -26,14 +28,18 @@ export async function middleware(request) {
       });
 
       if (payload.role !== "ADMIN") {
-        // Not authorized, redirect to login page with error
+        if (pathname.startsWith("/api")) {
+          return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+        }
         const url = request.nextUrl.clone();
         url.pathname = "/login";
         url.search = "";
         return NextResponse.redirect(url);
       }
     } catch (error) {
-      // Invalid session, redirect to login
+      if (pathname.startsWith("/api")) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      }
       const url = request.nextUrl.clone();
       url.pathname = "/login";
       url.search = "";
@@ -45,5 +51,5 @@ export async function middleware(request) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/admin/:path*", "/api/:path*"],
 };

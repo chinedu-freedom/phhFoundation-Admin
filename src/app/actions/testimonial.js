@@ -1,9 +1,9 @@
-"use server";
-
+ { requireAdmin } from '@/lib/requireAdmin';
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 
-export async function upsertTestimonialAction(prevState, formData) {
+
+  await requireAdmin();
   const id = formData.get("id")?.toString();
   const name = formData.get("name")?.toString().trim();
   const role = formData.get("role")?.toString().trim();
@@ -35,7 +35,8 @@ export async function upsertTestimonialAction(prevState, formData) {
   }
 }
 
-export async function toggleTestimonialStatusAction(id, currentStatus) {
+
+  await requireAdmin();
   if (!id) return { error: "ID is required." };
 
   try {
@@ -52,7 +53,8 @@ export async function toggleTestimonialStatusAction(id, currentStatus) {
   }
 }
 
-export async function deleteTestimonialAction(id) {
+
+  await requireAdmin();
   if (!id) return { error: "ID is required." };
 
   try {

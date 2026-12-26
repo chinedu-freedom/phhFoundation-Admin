@@ -1,10 +1,12 @@
+import { requireAdmin } from '@/lib/requireAdmin';
 ﻿"use server";
 
 import { prisma } from "@/lib/db";
 import { sendEmail } from "@/lib/zohoMailer";
 import { revalidatePath } from "next/cache";
 
-export async function updateVolunteerStatusAction(id, status) {
+
+  await requireAdmin();
   if (!id || !status) {
     return { error: "ID and status are required." };
   }
@@ -85,7 +87,8 @@ export async function updateVolunteerStatusAction(id, status) {
   }
 }
 
-export async function createVolunteerApplicationAction(formData) {
+
+  await requireAdmin();
   const name = formData.get("name")?.toString().trim();
   const email = formData.get("email")?.toString().trim();
   const phone = formData.get("phone")?.toString().trim();

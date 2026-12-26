@@ -1,9 +1,9 @@
-"use server";
-
+ { requireAdmin } from '@/lib/requireAdmin';
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 
-export async function deleteSubscriberAction(id) {
+
+  await requireAdmin();
   if (!id) {
     return { error: "Subscriber ID is required." };
   }

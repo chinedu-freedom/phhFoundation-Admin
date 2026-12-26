@@ -1,10 +1,10 @@
-"use server";
-
+ { requireAdmin } from '@/lib/requireAdmin';
 import { prisma } from "@/lib/db";
 import bcrypt from "bcryptjs";
 import { revalidatePath } from "next/cache";
 
-export async function createUserAction(prevState, formData) {
+
+  await requireAdmin();
   const name = formData.get("name")?.toString().trim();
   const email = formData.get("email")?.toString().trim().toLowerCase();
   const password = formData.get("password")?.toString();
@@ -46,7 +46,8 @@ export async function createUserAction(prevState, formData) {
   }
 }
 
-export async function updateUserRoleAction(userId, role) {
+
+  await requireAdmin();
   if (!userId || !role) return { error: "User ID and role are required." };
 
   try {
@@ -63,7 +64,8 @@ export async function updateUserRoleAction(userId, role) {
   }
 }
 
-export async function deleteUserAction(userId) {
+
+  await requireAdmin();
   if (!userId) return { error: "User ID is required." };
 
   try {
