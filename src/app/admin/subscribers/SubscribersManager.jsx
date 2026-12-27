@@ -91,26 +91,21 @@ export default function SubscribersManager({ initialSubscribers = [] }) {
 
   return (
     <div className="space-y-6">
-      {/* Top Bar - Search and Download */}
-      <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-between">
-        <div className="relative flex-1 max-w-md">
+      {/* Top Bar - Search */}
+      <div className="w-full">
+        <div className="relative w-full">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400 pointer-events-none" />
           <input
             type="text"
             placeholder="Search by email..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setCurrentPage(1);
+            }}
             className="block w-full rounded-md border border-zinc-200 bg-white h-11 pl-10 pr-4 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-white transition-colors"
           />
         </div>
-
-        <button
-          onClick={handleExportCSV}
-          className="flex h-11 items-center cursor-pointer justify-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white shadow-lg shadow-blue-500/10 hover:bg-blue-700 active:scale-[0.98] transition-all"
-        >
-          <Download className="h-4 w-4" />
-          Export to CSV
-        </button>
       </div>
 
       {/* Grid / Table list */}
