@@ -1,4 +1,4 @@
-﻿"use server";
+"use server";
 
 import { requireAdmin } from "@/lib/requireAdmin";
 import { prisma } from "@/lib/db";
@@ -141,3 +141,15 @@ export async function createVolunteerApplicationAction(formData) {
   }
 }
 
+
+export async function deleteVolunteerAction(id) {
+  await requireAdmin();
+  try {
+    await prisma.volunteerApplication.delete({ where: { id } });
+    revalidatePath("/admin/volunteers");
+    return { success: true };
+  } catch (error) {
+    console.error("Delete volunteer error:", error);
+    return { error: "Failed to delete volunteer application." };
+  }
+}

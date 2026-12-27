@@ -119,3 +119,14 @@ export async function confirmDonationAction(reference) {
   }
 }
 
+
+export async function deleteDonationAction(id) {
+  await requireAdmin();
+  try {
+    await prisma.donation.delete({ where: { id } });
+    return { success: true };
+  } catch (error) {
+    console.error("Delete donation error:", error);
+    return { error: "Failed to delete donation." };
+  }
+}

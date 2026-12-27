@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Search, X, FileText } from "lucide-react";
+import { Search, X, FileText, Trash2 } from "lucide-react";
+import { deleteVolunteerAction } from "@/app/actions/volunteer";
+import { toast } from "sonner";
 import CustomSelect from "@/components/CustomSelect";
 import Pagination from "@/components/Pagination";
 
@@ -135,13 +137,32 @@ export default function VolunteersManager({ initialVolunteers = [] }) {
                     {new Date(v.createdAt).toLocaleDateString()}
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <button
-                      onClick={() => setSelectedMotivation(v)}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-850 transition-colors shadow-xs"
-                    >
-                      <FileText className="h-3.5 w-3.5 text-blue-500" />
-                      Read Letter
-                    </button>
+                    <div className="inline-flex items-center gap-2">
+                      <button
+                        onClick={() => setSelectedMotivation(v)}
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-850 transition-colors shadow-xs"
+                      >
+                        <FileText className="h-3.5 w-3.5 text-blue-500" />
+                        Read Letter
+                      </button>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (!confirm("Delete this volunteer application?")) return;
+                          const res = await deleteVolunteerAction(v.id);
+                          if (res?.success) {
+                            setVolunteers((prev) => prev.filter((item) => item.id !== v.id));
+                            toast.success("Volunteer application deleted.");
+                          } else {
+                            toast.error(res?.error || "Failed to delete volunteer application.");
+                          }
+                        }}
+                        className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-red-200 text-red-600 hover:bg-red-50 dark:border-red-900/40 dark:text-red-400 dark:hover:bg-red-950/30 transition-colors shadow-xs"
+                        title="Delete Application"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}

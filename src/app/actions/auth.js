@@ -5,12 +5,22 @@ import bcrypt from "bcryptjs";
 import { encrypt, logoutSession } from "@/lib/auth";
 import { cookies } from "next/headers";
 
+const loginAttempts = new Map();
+const MAX_ATTEMPTS = 5;
+const LOCKOUT_MS = 15 * 60 * 1000;
+
 export async function loginAction(prevState, formData) {
-  const email = formData.get("email")?.toString().trim();
+  const email = formData.get("email")?.toString().trim().toLowerCase();
   const password = formData.get("password")?.toString();
 
   if (!email || !password) {
     return { error: "Please enter both email and password." };
+  }
+
+  const now = Date.now();
+  const record = loginAttempts.get(email);
+  if (record && record.count >= MAX_ATTEMPTS && now - record.firstAttempt < LOCKOUT_MS) {
+    return { error: "Too many failed login attempts. Please try again in 15 minutes." };
   }
 
   try {
@@ -19,13 +29,25 @@ export async function loginAction(prevState, formData) {
     });
 
     if (!user) {
+      const current = loginAttempts.get(email);
+      loginAttempts.set(email, {
+        count: current && now - current.firstAttempt < LOCKOUT_MS ? current.count + 1 : 1,
+        firstAttempt: current && now - current.firstAttempt < LOCKOUT_MS ? current.firstAttempt : now,
+      });
       return { error: "Invalid email or password." };
     }
 
     const passwordMatch = await bcrypt.compare(password, user.password);
     if (!passwordMatch) {
+      const current = loginAttempts.get(email);
+      loginAttempts.set(email, {
+        count: current && now - current.firstAttempt < LOCKOUT_MS ? current.count + 1 : 1,
+        firstAttempt: current && now - current.firstAttempt < LOCKOUT_MS ? current.firstAttempt : now,
+      });
       return { error: "Invalid email or password." };
     }
+
+    loginAttempts.delete(email);
 
     if (user.role !== "ADMIN") {
       return { error: "Unauthorized access. Admin role required." };

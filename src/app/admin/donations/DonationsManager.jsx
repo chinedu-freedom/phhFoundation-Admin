@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Search, Eye } from "lucide-react";
+import { Search, Eye, Trash2 } from "lucide-react";
+import { deleteDonationAction } from "@/app/actions/donation";
+import { toast } from "sonner";
 import CustomSelect from "@/components/CustomSelect";
 import Pagination from "@/components/Pagination";
 import Link from "next/link";
@@ -133,13 +135,32 @@ export default function DonationsManager({ initialDonations = [], campaigns = []
                     {new Date(d.createdAt).toLocaleDateString()}
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <Link
-                      href={`/admin/donations/${d.id}`}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-zinc-200 text-zinc-650 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-950 dark:hover:text-white transition-all shadow-sm"
-                      title="View Details"
-                    >
-                      <Eye className="h-4 w-4" />
-                    </Link>
+                    <div className="inline-flex items-center gap-2">
+                      <Link
+                        href={`/admin/donations/${d.id}`}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-zinc-200 text-zinc-650 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-950 dark:hover:text-white transition-all shadow-sm"
+                        title="View Details"
+                      >
+                        <Eye className="h-4 w-4" />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (!confirm("Delete this donation record?")) return;
+                          const res = await deleteDonationAction(d.id);
+                          if (res?.success) {
+                            setDonations((prev) => prev.filter((item) => item.id !== d.id));
+                            toast.success("Donation deleted.");
+                          } else {
+                            toast.error(res?.error || "Failed to delete donation.");
+                          }
+                        }}
+                        className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl border border-red-200 text-red-600 hover:bg-red-50 dark:border-red-900/40 dark:text-red-400 dark:hover:bg-red-950/30 transition-all shadow-sm"
+                        title="Delete Donation"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
