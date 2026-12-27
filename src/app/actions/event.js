@@ -1,4 +1,5 @@
- { requireAdmin } from '@/lib/requireAdmin';
+"use server";
+import { requireAdmin } from "@/lib/requireAdmin";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { sendEventNotification } from "@/lib/zohoMailer";
