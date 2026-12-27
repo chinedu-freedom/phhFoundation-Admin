@@ -45,7 +45,6 @@ export async function sendEmail({ to, subject, html }) {
       }
     );
 
-    console.log(`Email sent successfully to ${to}`);
     return { success: true };
   } catch (err) {
     console.error("Zoho Mail API error:", err.response?.data || err.message);
