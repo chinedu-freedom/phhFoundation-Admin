@@ -1,9 +1,10 @@
 "use server";
+
 import { requireAdmin } from "@/lib/requireAdmin";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 
-
+export async function addGalleryImageAction(prevState, formData) {
   await requireAdmin();
   const url = formData.get("url")?.toString().trim();
   const caption = formData.get("caption")?.toString().trim() || null;
@@ -31,7 +32,7 @@ import { revalidatePath } from "next/cache";
   }
 }
 
-
+export async function deleteGalleryImageAction(id) {
   await requireAdmin();
   if (!id) return { error: "ID is required." };
 

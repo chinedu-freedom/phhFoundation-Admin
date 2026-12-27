@@ -1,9 +1,10 @@
 "use server";
+
 import { requireAdmin } from "@/lib/requireAdmin";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 
-
+export async function submitContactForm(prevState, formData) {
   await requireAdmin();
   const name = formData.get("name")?.toString().trim();
   const email = formData.get("email")?.toString().trim();
@@ -31,7 +32,7 @@ import { revalidatePath } from "next/cache";
   }
 }
 
-
+export async function deleteAuditLogAction(id) {
   await requireAdmin();
   if (!id) return { error: "Log ID is required." };
 

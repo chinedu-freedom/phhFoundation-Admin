@@ -1,10 +1,11 @@
 "use server";
+
 import { requireAdmin } from "@/lib/requireAdmin";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { sendEventNotification } from "@/lib/zohoMailer";
 
-
+export async function upsertEventAction(prevState, formData) {
   await requireAdmin();
   const id = formData.get("id")?.toString();
   const title = formData.get("title")?.toString().trim();
@@ -80,7 +81,7 @@ import { sendEventNotification } from "@/lib/zohoMailer";
   }
 }
 
-
+export async function deleteEventAction(id) {
   await requireAdmin();
   if (!id) return { error: "ID is required." };
 
@@ -98,7 +99,7 @@ import { sendEventNotification } from "@/lib/zohoMailer";
   }
 }
 
-
+export async function rsvpEventAction(eventId, name, email) {
   await requireAdmin();
   if (!eventId || !name || !email) {
     return { error: "Event ID, name, and email are required." };

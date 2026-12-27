@@ -1,10 +1,11 @@
 "use server";
+
 import { requireAdmin } from "@/lib/requireAdmin";
 import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { sendCampaignNotification } from "@/lib/zohoMailer";
 
-
+export async function upsertCampaignAction(prevState, formData) {
   await requireAdmin();
   const id = formData.get("id")?.toString();
   const title = formData.get("title")?.toString().trim();
@@ -80,7 +81,7 @@ import { sendCampaignNotification } from "@/lib/zohoMailer";
   }
 }
 
-
+export async function deleteCampaignAction(id) {
   await requireAdmin();
   if (!id) return { error: "ID is required." };
 
