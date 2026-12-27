@@ -99,9 +99,17 @@ export default async function DonationDetailsPage({ params }) {
                   Status
                 </span>
                 <div className="mt-1">
-                  <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/20 dark:text-emerald-400">
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
+                      donation.status === "SUCCESSFUL"
+                        ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/20 dark:text-emerald-400"
+                        : donation.status === "PENDING"
+                          ? "bg-amber-50 text-amber-700 dark:bg-amber-950/20 dark:text-amber-400"
+                          : "bg-red-50 text-red-700 dark:bg-red-950/20 dark:text-red-400"
+                    }`}
+                  >
                     <CheckCircle2 className="h-4 w-4" />
-                    SUCCESSFUL
+                    {donation.status}
                   </span>
                 </div>
               </div>

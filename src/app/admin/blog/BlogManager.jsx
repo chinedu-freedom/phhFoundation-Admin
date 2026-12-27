@@ -188,14 +188,20 @@ export default function BlogManager({ initialPosts = [] }) {
             type="text"
             placeholder="Search articles by title, content, or author..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setCurrentPage(1);
+            }}
             className="block w-full rounded-md border border-zinc-200 bg-white h-11 pl-10 pr-4 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-white transition-colors"
           />
         </div>
 
         <CustomSelect
           value={statusFilter}
-          onChange={setStatusFilter}
+          onChange={(val) => {
+            setStatusFilter(val);
+            setCurrentPage(1);
+          }}
           options={[
             { value: "ALL", label: "All Statuses" },
             { value: "DRAFT", label: "Draft" },

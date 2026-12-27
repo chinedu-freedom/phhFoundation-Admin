@@ -72,8 +72,8 @@ export default function AuditLogsClient({ initialLogs }) {
   return (
     <div className="space-y-6">
       {/* Search and Filters */}
-      <div className="flex flex-col md:flex-row gap-4 md:items-center justify-between">
-        <div className="flex flex-col sm:flex-row items-center gap-3 flex-1">
+      <div className="w-full">
+        <div className="flex flex-col sm:flex-row items-center gap-3 w-full">
           <div className="relative flex-1 w-full">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400 pointer-events-none" />
             <input
@@ -101,10 +101,6 @@ export default function AuditLogsClient({ initialLogs }) {
             placeholder="Filter Action..."
             className="w-full sm:w-56"
           />
-        </div>
-
-        <div className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-          Total Logs: <span className="font-bold text-zinc-900 dark:text-white">{logs.length}</span>
         </div>
       </div>
 
