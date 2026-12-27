@@ -15,6 +15,8 @@ export async function upsertBlogAction(prevState, formData) {
   const authorName = formData.get("authorName")?.toString().trim() || "HH Foundation";
   const authorEmail = formData.get("authorEmail")?.toString().trim() || "info@hephzibahhumanitarianf.org";
   const status = formData.get("status")?.toString() || "DRAFT";
+  const dateStr = formData.get("createdAt")?.toString().trim();
+  const createdAt = dateStr ? new Date(dateStr) : undefined;
 
   if (!title || !content) {
     return { error: "Title and content are required." };
@@ -48,6 +50,7 @@ export async function upsertBlogAction(prevState, formData) {
           authorName,
           authorEmail,
           status,
+          ...(createdAt && !isNaN(createdAt.getTime()) ? { createdAt } : {}),
         },
       });
     } else {
@@ -65,6 +68,7 @@ export async function upsertBlogAction(prevState, formData) {
           authorName,
           authorEmail,
           status,
+          ...(createdAt && !isNaN(createdAt.getTime()) ? { createdAt } : {}),
         },
       });
     }

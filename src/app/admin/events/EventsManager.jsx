@@ -438,7 +438,15 @@ export default function EventsManager({ initialEvents = [], initialRsvps = [] })
                   disabled={loading}
                   className="rounded-md bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
                 >
-                  {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Create Event"}
+                  {loading ? (
+                    <span className="inline-flex items-center gap-1.5">
+                      {editEvent ? "Updating" : "Creating"} <Loader2 className="h-4 w-4 animate-spin" />
+                    </span>
+                  ) : editEvent ? (
+                    "Update Event"
+                  ) : (
+                    "Create Event"
+                  )}
                 </button>
               </div>
             </form>

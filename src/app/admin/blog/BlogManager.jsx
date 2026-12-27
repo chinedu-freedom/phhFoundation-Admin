@@ -20,7 +20,7 @@ export default function BlogManager({ initialPosts = [] }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("ALL");
   const [currentPage, setCurrentPage] = useState(1);
-  const pageSize = 8;
+  const pageSize = 9;
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -66,6 +66,7 @@ export default function BlogManager({ initialPosts = [] }) {
   const [authorName, setAuthorName] = useState("HH Foundation");
   const [authorEmail, setAuthorEmail] = useState("info@hephzibahhumanitarianf.org");
   const [status, setStatus] = useState("DRAFT");
+  const [publishDate, setPublishDate] = useState("");
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
@@ -79,6 +80,7 @@ export default function BlogManager({ initialPosts = [] }) {
     setAuthorName("HH Foundation");
     setAuthorEmail("info@hephzibahhumanitarianf.org");
     setStatus("DRAFT");
+    setPublishDate(new Date().toISOString().split("T")[0]);
     setError(null);
     setShowModal(true);
   };
@@ -92,6 +94,7 @@ export default function BlogManager({ initialPosts = [] }) {
     setAuthorName(post.authorName);
     setAuthorEmail(post.authorEmail);
     setStatus(post.status);
+    setPublishDate(post.createdAt ? new Date(post.createdAt).toISOString().split("T")[0] : "");
     setError(null);
     setShowModal(true);
   };
@@ -112,6 +115,9 @@ export default function BlogManager({ initialPosts = [] }) {
     formData.append("authorName", authorName);
     formData.append("authorEmail", authorEmail);
     formData.append("status", status);
+    if (publishDate) {
+      formData.append("createdAt", publishDate);
+    }
 
     try {
       const res = await upsertBlogAction(null, formData);
@@ -368,6 +374,18 @@ export default function BlogManager({ initialPosts = [] }) {
 
               <div>
                 <label className="block text-xs font-bold text-zinc-500 uppercase tracking-wider">
+                  Publish Date
+                </label>
+                <input
+                  type="date"
+                  value={publishDate}
+                  onChange={(e) => setPublishDate(e.target.value)}
+                  className="mt-2 block w-full rounded-md border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-zinc-500 uppercase tracking-wider">
                   Content (Markdown Supported)
                 </label>
                 <textarea
@@ -414,7 +432,15 @@ export default function BlogManager({ initialPosts = [] }) {
                   disabled={loading}
                   className="rounded-md bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
                 >
-                  {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Create Article"}
+                  {loading ? (
+                    <span className="inline-flex items-center gap-1.5">
+                      {editPost ? "Updating" : "Creating"} <Loader2 className="h-4 w-4 animate-spin" />
+                    </span>
+                  ) : editPost ? (
+                    "Update Article"
+                  ) : (
+                    "Create Article"
+                  )}
                 </button>
               </div>
             </form>

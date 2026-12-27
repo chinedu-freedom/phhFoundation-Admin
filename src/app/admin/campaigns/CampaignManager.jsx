@@ -344,7 +344,15 @@ export default function CampaignManager({ initialCampaigns = [] }) {
                   disabled={loading}
                   className="rounded-md bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-50"
                 >
-                  {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Create Campaign"}
+                  {loading ? (
+                    <span className="inline-flex items-center gap-1.5">
+                      {editCampaign ? "Updating" : "Creating"} <Loader2 className="h-4 w-4 animate-spin" />
+                    </span>
+                  ) : editCampaign ? (
+                    "Update Campaign"
+                  ) : (
+                    "Create Campaign"
+                  )}
                 </button>
               </div>
             </form>
