@@ -309,7 +309,7 @@ export default function TestimonialsClient({ initialTestimonials }) {
                 disabled={isSaving}
                 className="px-4 py-2 rounded-xl bg-blue-600 text-white font-semibold text-xs hover:bg-blue-700 disabled:opacity-50 transition-colors cursor-pointer"
               >
-                {isSaving ? (<>Saving <Loader2 className="h-4 w-4 animate-spin" /></>) : }
+                {isSaving ? (<span className="inline-flex items-center gap-1.5">Saving <Loader2 className="h-4 w-4 animate-spin" /></span>) : "Save Testimonial"}
               </button>
             </div>
           </form>
