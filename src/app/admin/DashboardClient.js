@@ -222,8 +222,7 @@ export default function DashboardClient({ initialStats }) {
                   <th className="px-4 py-3 rounded-l-lg">Donor</th>
                   <th className="px-4 py-3">Campaign</th>
                   <th className="px-4 py-3">Amount</th>
-                  <th className="px-4 py-3">Method</th>
-                  <th className="px-4 py-3 rounded-r-lg">Date</th>
+                  <th className="px-4 py-3 rounded-r-lg">Date & Time</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -233,9 +232,11 @@ export default function DashboardClient({ initialStats }) {
                       <div className="font-bold text-foreground">
                         {d.isAnonymous ? "Anonymous" : d.donorName}
                       </div>
-                      <div className="text-xs text-muted-foreground">
-                        {d.isAnonymous ? "N/A" : d.donorEmail}
-                      </div>
+                      {!d.isAnonymous && d.donorEmail && (
+                        <div className="text-xs text-muted-foreground">
+                          {d.donorEmail}
+                        </div>
+                      )}
                     </td>
                     <td className="px-4 py-3 max-w-[150px] truncate text-muted-foreground">
                       {d.campaign?.title || "General Fund"}
@@ -243,15 +244,14 @@ export default function DashboardClient({ initialStats }) {
                     <td className="px-4 py-3 font-semibold text-foreground">
                       ₦{d.amount.toLocaleString()}
                     </td>
-                    <td className="px-4 py-3 text-xs text-muted-foreground">{d.paymentMethod}</td>
                     <td className="px-4 py-3 text-xs text-muted-foreground font-medium">
-                      {new Date(d.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                      {new Date(d.createdAt).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" })}
                     </td>
                   </tr>
                 ))}
                 {stats.recentDonations.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="py-8 text-center text-muted-foreground">
+                    <td colSpan={4} className="py-8 text-center text-muted-foreground">
                       No donations logged yet.
                     </td>
                   </tr>

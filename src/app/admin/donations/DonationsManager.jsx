@@ -96,7 +96,7 @@ export default function DonationsManager({ initialDonations = [], campaigns = []
                 <th className="px-6 py-4">Campaign</th>
                 <th className="px-6 py-4">Amount</th>
                 <th className="px-6 py-4">Visibility</th>
-                <th className="px-6 py-4">Date</th>
+                <th className="px-6 py-4">Date & Time</th>
                 <th className="px-6 py-4 text-right">Action</th>
               </tr>
             </thead>
@@ -110,9 +110,11 @@ export default function DonationsManager({ initialDonations = [], campaigns = []
                     <div className="font-bold text-zinc-900 dark:text-white">
                       {d.donorName || "Anonymous"}
                     </div>
-                    <div className="text-xs text-zinc-400">
-                      {d.donorEmail || "N/A"}
-                    </div>
+                    {d.donorEmail && (
+                      <div className="text-xs text-zinc-400">
+                        {d.donorEmail}
+                      </div>
+                    )}
                   </td>
                   <td className="px-6 py-4 max-w-[180px] truncate">
                     {d.campaign?.title || "General Fund"}
@@ -132,7 +134,7 @@ export default function DonationsManager({ initialDonations = [], campaigns = []
                     </span>
                   </td>
                   <td className="px-6 py-4 text-xs">
-                    {new Date(d.createdAt).toLocaleDateString()}
+                    {new Date(d.createdAt).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" })}
                   </td>
                   <td className="px-6 py-4 text-right">
                     <div className="inline-flex items-center gap-2">

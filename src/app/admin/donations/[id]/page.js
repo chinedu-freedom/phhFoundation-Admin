@@ -163,15 +163,17 @@ export default async function DonationDetailsPage({ params }) {
                   {donation.donorName || "Anonymous Donor"}
                 </div>
               </div>
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-zinc-455 dark:text-zinc-500">
-                  Email Address
-                </span>
-                <div className="mt-1 flex items-center gap-2 text-sm font-semibold text-zinc-755 dark:text-zinc-300">
-                  <Mail className="h-4 w-4 text-zinc-400" />
-                  {donation.donorEmail || "N/A"}
+              {donation.donorEmail && (
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-455 dark:text-zinc-500">
+                    Email Address
+                  </span>
+                  <div className="mt-1 flex items-center gap-2 text-sm font-semibold text-zinc-755 dark:text-zinc-300">
+                    <Mail className="h-4 w-4 text-zinc-400" />
+                    {donation.donorEmail}
+                  </div>
                 </div>
-              </div>
+              )}
               {donation.user && (
                 <div className="md:col-span-2 border-t border-zinc-100 dark:border-zinc-805 pt-6 mt-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-zinc-455 dark:text-zinc-500">
