@@ -45,7 +45,7 @@ export default function Pagination({ meta, onPageChange }) {
         <button
           onClick={() => onPageChange(currentPage - 1)}
           disabled={!hasPrevPage}
-          className="p-2 border border-zinc-200 dark:border-zinc-800 rounded-md hover:bg-zinc-50 dark:hover:bg-zinc-800 
+          className="p-2 border border-zinc-200 dark:border-zinc-800 rounded-full hover:bg-zinc-50 dark:hover:bg-zinc-800 
                      disabled:opacity-40 disabled:cursor-not-allowed 
                      cursor-pointer transition-colors"
           aria-label="Previous page"
@@ -56,7 +56,7 @@ export default function Pagination({ meta, onPageChange }) {
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={!hasNextPage}
-          className="p-2 border border-zinc-200 dark:border-zinc-800 rounded-md hover:bg-zinc-50 dark:hover:bg-zinc-800 
+          className="p-2 border border-zinc-200 dark:border-zinc-800 rounded-full hover:bg-zinc-50 dark:hover:bg-zinc-800 
                      disabled:opacity-40 disabled:cursor-not-allowed 
                      cursor-pointer transition-colors"
           aria-label="Next page"
