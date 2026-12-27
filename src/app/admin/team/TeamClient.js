@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Trash2, Edit, UserCheck, Globe, ExternalLink, Search, Mail, Phone } from "lucide-react";
+import { Plus, Trash2, Edit, UserCheck, Globe, ExternalLink, Search, Mail, Phone, Loader2 } from "lucide-react";
 import ImagePicker from "@/components/ImagePicker";
 import ConfirmDeleteModal from "@/components/ConfirmDeleteModal";
 import Pagination from "@/components/Pagination";
@@ -389,7 +389,7 @@ export default function TeamClient({ initialMembers }) {
                 disabled={isSaving}
                 className="px-4 py-2 rounded-xl bg-blue-600 text-white font-semibold text-xs hover:bg-blue-700 disabled:opacity-50 transition-colors cursor-pointer"
               >
-                {isSaving ? "Saving..." : "Save Member"}
+                {isSaving ? (<>Saving <Loader2 className="h-4 w-4 animate-spin" /></>) : }
               </button>
             </div>
           </form>
