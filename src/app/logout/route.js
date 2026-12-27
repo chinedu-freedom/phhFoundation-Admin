@@ -14,8 +14,8 @@ export async function GET(request) {
     sameSite: "lax",
   });
   
-  const url = request.nextUrl.clone();
-  url.pathname = "/";
-  url.search = ""; // clear params
-  return NextResponse.redirect(url);
+  const host = request.headers.get("x-forwarded-host") || request.headers.get("host");
+  const proto = request.headers.get("x-forwarded-proto") || (host?.includes("localhost") ? "http" : "https");
+  const redirectUrl = host ? `${proto}://${host}/` : new URL("/", request.url);
+  return NextResponse.redirect(redirectUrl);
 }

@@ -96,6 +96,7 @@ export default function DonationsManager({ initialDonations = [], campaigns = []
                 <th className="px-6 py-4">Campaign</th>
                 <th className="px-6 py-4">Amount</th>
                 <th className="px-6 py-4">Visibility</th>
+                <th className="px-6 py-4">Status</th>
                 <th className="px-6 py-4">Date & Time</th>
                 <th className="px-6 py-4 text-right">Action</th>
               </tr>
@@ -131,6 +132,19 @@ export default function DonationsManager({ initialDonations = [], campaigns = []
                       }`}
                     >
                       {d.isAnonymous ? "Anonymous" : "Public"}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4">
+                    <span
+                      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xxs font-bold ${
+                        d.status === "SUCCESSFUL"
+                          ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/20 dark:text-emerald-400"
+                          : d.status === "PENDING"
+                            ? "bg-amber-50 text-amber-700 dark:bg-amber-950/20 dark:text-amber-400"
+                            : "bg-red-50 text-red-700 dark:bg-red-950/20 dark:text-red-400"
+                      }`}
+                    >
+                      {d.status}
                     </span>
                   </td>
                   <td className="px-6 py-4 text-xs">
